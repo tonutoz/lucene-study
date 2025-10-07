@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Apache Lucene
+    implementation 'org.apache.lucene:lucene-core:9.9.1'
+    implementation 'org.apache.lucene:lucene-queryparser:9.9.1'
+    implementation 'org.apache.lucene:lucene-analyzers-common:8.11.2'
+    implementation 'org.apache.lucene:lucene-analysis-nori:9.9.1'  // 한글 형태소 분석기
+    implementation 'org.apache.lucene:lucene-highlighter:9.9.1'     // 하이라이팅
+    implementation 'org.apache.lucene:lucene-facet:9.9.1'           // 패싯 검색
+    implementation 'org.apache.lucene:lucene-suggest:9.9.1'         // 자동완성
+    implementation 'org.apache.lucene:lucene-queries:9.9.1'         // MoreLikeThis
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
